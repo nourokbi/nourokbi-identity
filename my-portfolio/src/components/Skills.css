@@ -1,0 +1,204 @@
+/* ── SKILLS SECTION ── */
+.skills-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 4rem 6rem calc(var(--nav-w) + 4rem);
+  position: relative;
+  z-index: 1;
+}
+
+.skills-inner {
+  max-width: 900px;
+  width: 100%;
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+  margin-bottom: 3.5rem;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.1s forwards;
+}
+
+.section-eyebrow {
+  font-family: "DM Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.75rem;
+}
+.section-eyebrow::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+}
+
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.section-line {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+}
+
+/* ── FLAT SKILL GRID ── */
+.skill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ── SKILL CARD ── */
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100px;
+  height: 96px;
+  background: rgba(28, 17, 9, 0.7);
+  border: 1px solid rgba(217, 119, 6, 0.12);
+  border-radius: 10px;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.3s,
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s;
+  opacity: 0;
+  animation: cardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(0.2s + var(--si) * 0.04s);
+}
+
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(217, 119, 6, 0) 0%,
+    rgba(217, 119, 6, 0.07) 50%,
+    rgba(217, 119, 6, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.skill-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--amber2), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.skill-card:hover {
+  border-color: rgba(217, 119, 6, 0.5);
+  transform: translateY(-5px) scale(1.05);
+  background: rgba(44, 26, 14, 0.9);
+}
+.skill-card:hover::before {
+  opacity: 1;
+}
+.skill-card:hover::after {
+  opacity: 1;
+}
+
+.skill-icon {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--text2);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.skill-icon-img {
+  width: 32px;
+  height: 32px;
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.skill-card:hover .skill-icon {
+  transform: scale(1.15);
+}
+.skill-card:hover .skill-icon-img {
+  transform: scale(1.15);
+}
+
+.skill-name {
+  font-family: "Outfit", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: var(--text3);
+  letter-spacing: 0.02em;
+  text-align: center;
+  line-height: 1.2;
+  transition: color 0.3s;
+}
+.skill-card:hover .skill-name {
+  color: var(--amber2);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .skills-section {
+    padding: 5rem 1.5rem 4rem;
+  }
+  .skill-grid {
+    justify-content: center;
+  }
+  .skill-card {
+    width: 86px;
+    height: 84px;
+  }
+  .skill-icon {
+    font-size: 1.7rem;
+  }
+  .skill-icon-img {
+    width: 28px;
+    height: 28px;
+  }
+}

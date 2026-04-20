@@ -1,0 +1,38 @@
+/* ── SMOOTH SCROLLING ── */
+html {
+  scroll-behavior: smooth;
+}
+
+.app {
+  /* allow vertical scroll across sections */
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100vh;
+  /* snap each section into view */
+  scroll-snap-type: y mandatory;
+}
+
+/* every top-level section snaps */
+.app > section {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* override hero overflow:hidden so the rest of the page scrolls */
+body {
+  overflow: hidden;
+}
+
+/* ── SCROLL-REVEAL ── 
+   Add .reveal to any element you want to fade-in on scroll.
+   JS in main.jsx uses IntersectionObserver to toggle .visible.
+*/
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.16,1,.3,1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
