@@ -1,57 +1,114 @@
-# Nour Okbi — Portfolio (React + Vite)
+# Nour Okbi — Portfolio
 
-## Setup
+This portfolio is my living workspace: a place where I collect the projects I’ve built, the tools I’ve learned, and the problems I enjoy solving.
+
+Each section is designed to guide you through that journey—starting with a quick introduction, then highlighting selected projects with previews, tech stacks, and direct links so you can explore the work (and the code) without friction.
+
+Built with **React + Vite**, with a modular component structure and data/content separated into `src/data/`.
+
+## Tech Stack
+
+- React (Vite)
+- CSS (component-scoped styles)
+- `lucide-react` (UI icons)
+- Devicon (CDN) + local SVG/PNG icons for tech/logos
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (recommended: 18+)
+- npm
+
+### Install
 
 ```bash
-npm create vite@latest my-portfolio -- --template react
-cd my-portfolio
 npm install
 ```
 
-Replace the generated `src/` folder contents with the files provided:
-
-- `src/App.jsx`
-- `src/components/Hero.jsx`
-- `src/components/Hero.css`
-
-Then run:
+### Run (dev)
 
 ```bash
 npm run dev
 ```
 
-## Dependencies
+### Build
 
-Uses React + Vite with `lucide-react` for icons.
+```bash
+npm run build
+```
 
-## Contact Form
+### Preview production build
 
-The contact form posts to Formspree.
+```bash
+npm run preview
+```
 
-- Create a `.env` file (or `.env.local`) in the project root.
-- Add your endpoint:
-  - `VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxx`
+## Configuration
 
-If `VITE_FORMSPREE_ENDPOINT` is missing, the UI will show a helpful error message instead of silently failing.
+### Contact Form (Formspree)
 
-## CV Download
+The contact form submits to Formspree via a Vite environment variable.
+
+1. Create a `.env` or `.env.local` file in the project root.
+2. Add:
+
+```bash
+VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxx
+```
+
+If `VITE_FORMSPREE_ENDPOINT` is missing, the UI will show an error message instead of failing silently.
+
+### CV Download
 
 CV PDFs are served from `public/cv/`.
 
-- Navbar + Contact button downloads: `/cv/Nour_Okbi_CV.pdf`
+- The download link points to: `/cv/Nour_Okbi_CV.pdf`
 
-## Structure
+## Project Structure
 
 ```
+public/
+  cv/
+    Nour_Okbi_CV.pdf
+
 src/
-  App.jsx              # root — mounts Hero (more sections coming)
+  assets/
+    icons/             # svg/png icons used across skills/projects/socials
+    logo/              # site logo
+    projects/          # project preview images
   components/
-    Hero.jsx           # sidebar nav + hero section logic
-    Hero.css           # all styles + CSS variables + responsive
+    Hero.jsx
+    About.jsx
+    Projects.jsx
+    Skills.jsx
+    Contact.jsx
+    TechIcon.jsx       # renders tech icons consistently
+  data/
+    heroData.js
+    aboutData.js
+    projectsData.js    # single source of truth for projects + previews
+    skillsData.js
+    contactData.js
+  hooks/
+    useTyping.js
+  App.jsx
+  main.jsx
 ```
 
-## Fonts (loaded via Google Fonts in Hero.css)
+## Updating Content
 
-- **Playfair Display** — headings, logo, nav
-- **DM Mono** — labels, typing animation, decorative text
-- **Outfit** — body, summary, buttons
+- **Projects**: edit `src/data/projectsData.js` (titles, links, tech stack, preview images)
+- **Skills**: edit `src/data/skillsData.js`
+- **Hero/About/Contact**: edit the corresponding files in `src/data/`
+
+## Assets Notes (Vite)
+
+- Images under `src/assets/**` are imported via ESM in code (recommended for Vite builds).
+- Public files (like the CV) live under `public/` and are referenced by absolute path (e.g. `/cv/...`).
+
+## Scripts
+
+- `npm run dev` — start dev server
+- `npm run build` — production build
+- `npm run preview` — preview the build locally

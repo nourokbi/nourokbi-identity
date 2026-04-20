@@ -12,7 +12,7 @@ export default function About() {
   };
 
   return (
-    <section className="about-section" id="about">
+    <section className="about-section">
       <div className="about-inner">
         {/* ── LEFT: TEXT ── */}
         <div className="about-left">
@@ -72,6 +72,28 @@ export default function About() {
 
         {/* ── RIGHT: EDUCATION + CERTS ── */}
         <div className="about-right">
+          {/* Experience */}
+          <div className="about-card">
+            <div className="card-header">
+              <Code2 size={18} className="card-icon" />
+              <h3 className="card-title">Experience</h3>
+            </div>
+            <div className="edu-item">
+              <p className="edu-degree">Developer Trainee Intern</p>
+              <p className="edu-school">
+                Information Technology Institute (ITI)
+              </p>
+              <span className="edu-year">Jul 2025 – Dec 2025</span>
+              <ul className="edu-bullets">
+                <li>Built responsive web apps with React &amp; TypeScript</li>
+                <li>Integrated REST APIs for dynamic, real-time content</li>
+                <li>
+                  Converted UI designs into reusable component architectures
+                </li>
+              </ul>
+            </div>
+          </div>
+
           {/* Education */}
           <div className="about-card">
             <div className="card-header">
@@ -91,28 +113,6 @@ export default function About() {
                 </li>
                 <li>Machine learning, AI &amp; data modelling</li>
                 <li>Projects across web, mobile &amp; data-driven apps</li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Experience */}
-          <div className="about-card">
-            <div className="card-header">
-              <Code2 size={18} className="card-icon" />
-              <h3 className="card-title">Experience</h3>
-            </div>
-            <div className="edu-item">
-              <p className="edu-degree">Developer Trainee Intern</p>
-              <p className="edu-school">
-                Information Technology Institute (ITI)
-              </p>
-              <span className="edu-year">Jul 2025 – Dec 2025</span>
-              <ul className="edu-bullets">
-                <li>Built responsive web apps with React &amp; TypeScript</li>
-                <li>Integrated REST APIs for dynamic, real-time content</li>
-                <li>
-                  Converted UI designs into reusable component architectures
-                </li>
               </ul>
             </div>
           </div>

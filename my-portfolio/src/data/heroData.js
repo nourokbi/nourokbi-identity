@@ -1,4 +1,4 @@
-export const NAV_LINKS = ["Home", "Skills", "Projects", "About", "Contact"];
+export const NAV_LINKS = ["Home", "About", "Projects", "Skills", "Contact"];
 
 export const TITLES = [
   "Full-Stack Developer",

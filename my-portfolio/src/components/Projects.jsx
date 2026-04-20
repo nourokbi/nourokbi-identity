@@ -10,7 +10,7 @@ export default function Projects() {
   const [expanded, setExpanded] = useState(null);
 
   return (
-    <section className="projects-section" id="projects">
+    <section className="projects-section">
       <div className="projects-inner">
         <div className="section-header">
           <span className="section-eyebrow">What I've built</span>
@@ -37,9 +37,6 @@ export default function Projects() {
                   <div className="project-image-placeholder">
                     <span className="placeholder-label">
                       Drop your screenshot here
-                    </span>
-                    <span className="placeholder-sub">
-                      {/* project.image = "./assets/{your - image}.png" */}
                     </span>
                   </div>
                 )}

@@ -4,7 +4,7 @@ import { SKILLS } from "../data/skillsData";
 
 export default function Skills() {
   return (
-    <section className="skills-section" id="skills">
+    <section className="skills-section">
       <div className="skills-inner">
         <div className="section-header">
           <span className="section-eyebrow">What I work with</span>

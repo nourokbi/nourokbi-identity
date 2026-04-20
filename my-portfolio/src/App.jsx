@@ -11,14 +11,14 @@ export default function App() {
       <section id="home">
         <Hero />
       </section>
-      <section id="skills">
-        <Skills />
+      <section id="about">
+        <About />
       </section>
       <section id="projects">
         <Projects />
       </section>
-      <section id="about">
-        <About />
+      <section id="skills">
+        <Skills />
       </section>
       <section id="contact">
         <Contact />
