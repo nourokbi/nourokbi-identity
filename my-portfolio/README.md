@@ -50,14 +50,19 @@ npm run preview
 
 The contact form submits to Formspree via a Vite environment variable.
 
-1. Create a `.env` or `.env.local` file in the project root.
-2. Add:
+1. Create a form at https://formspree.io (free tier is fine).
+2. Set the recipient email to: **nourokbi1@gmail.com**.
+3. Copy your form endpoint (it looks like `https://formspree.io/f/xxxxx`).
+4. Create a `.env` or `.env.local` file in the project root (or copy `.env.example` → `.env.local`).
+5. Add:
 
 ```bash
 VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/xxxxx
 ```
 
 If `VITE_FORMSPREE_ENDPOINT` is missing, the UI will show an error message instead of failing silently.
+
+If you deploy to Vercel/Netlify/etc, add the same `VITE_FORMSPREE_ENDPOINT` value as an environment variable in your hosting dashboard.
 
 ### CV Download
 

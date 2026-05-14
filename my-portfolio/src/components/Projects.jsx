@@ -32,6 +32,8 @@ export default function Projects() {
                     src={project.image}
                     alt={`${project.title} preview`}
                     className="project-image"
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="project-image-placeholder">
@@ -106,6 +108,7 @@ export default function Projects() {
                   <p className="project-story">{project.story}</p>
                 </div>
                 <button
+                  type="button"
                   className="read-more-btn"
                   onClick={() =>
                     setExpanded(expanded === project.id ? null : project.id)

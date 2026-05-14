@@ -33,11 +33,11 @@ export default function Contact() {
     setLoading(true);
     setError(null);
 
-    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim();
     if (!endpoint) {
       setLoading(false);
       setError(
-        "Contact form isn't configured yet. Set VITE_FORMSPREE_ENDPOINT in your .env (Formspree endpoint).",
+        "Contact form isn't configured yet. Create a Formspree form that forwards to nourokbi1@gmail.com, then set VITE_FORMSPREE_ENDPOINT in your .env/.env.local.",
       );
       return;
     }
@@ -47,6 +47,7 @@ export default function Contact() {
       body.append("name", form.name);
       body.append("email", form.email);
       body.append("message", form.message);
+      body.append("_subject", `Portfolio message from ${form.name || "Someone"}`);
 
       const res = await fetch(endpoint, {
         method: "POST",
